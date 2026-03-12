@@ -1,0 +1,8 @@
+*   **Título del Recurso:** 2022-2-AsignMex.Rmd (Documento sobre Ahorro e Inversión)
+*   **Concepto Clave:** El documento explica la relación fundamental entre ahorro e inversión para el crecimiento económico en México, detallando sus componentes y destacando los desafíos de medición debidos a sistemas de clasificación y frecuencia de datos, al tiempo que señala los riesgos geopolíticos de la dependencia de la inversión extranjera.
+*   **Datos/Citas:**
+    *   "En contabilidad el ahorro es igual a la inversión, por lo que se vinculan las cuentas corrientes y las de acumulación."
+    *   "Para que una economía pueda avanzar necesita de inversión lo que puede lograr con ahorro interno o con recursos del exterior."
+    *   "Sin embargo la relación inversión interna y externa es de seguridad nacional pues mientras más aumenta la inversión extranjera aumenta la dependencia a la procedencia de ese país y entonces las relaciones se pueden volver motivo de presiones políticas."
+    *   La clasificación SCIAN 2002 genera problemas de medición, por ejemplo: "Los trabajos de pintura y yeso sólo se consideran gasto corriente y no de capital." y "La administración y supervisión de obra... no constituyen parte de la formación bruta de capital por lo que no se toman en cuenta."
+*   **Ángulo Sugerido:** Este tema puede encajar en una narrativa mayor sobre soberanía económica, explorando cómo la capacidad de una nación para financiar su propio crecimiento (a través del ahorro doméstico) la protege de presiones políticas externas, y cómo las propias métricas que usamos para medir la salud económica pueden ser sorprendentemente complejas o incluso engañosas.

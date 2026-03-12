@@ -1,0 +1,278 @@
+- Una de las amenazas más importantes que
+- padece Cuba, así como todos los países
+- que se encuentran en la mira de Estados
+- Unidos, no son únicamente las
+- operaciones que involucran lanchas, sino
+- también la utilización de la
+- inteligencia artificial en las
+- operaciones militares. Los ataques
+- contra Venezuela primero y contra Irán
+- ahora registraron esa novedad que
+- acarrea un sinfín de implicaciones. En
+- el uso masivo de la inteligencia
+- artificial aplicada a operaciones de
+- guerra radicaría una de las ventajas
+- claves que ostenta Estados Unidos
+- respecto a los países atacados.
+- Inteligencia artificial mediante
+- incrementa la precisión predictiva y
+- reduce el margen de error en sus
+- operaciones militares. El uso de la
+- operaciones en Venezuela fue revelado
+- por el Wall Street Journal dos semanas
+- atrás citando a una fuente no
+- identificada. Abro comillas. De acuerdo
+- con personas familiarizadas con el
+- asunto, dice la nota, la herramienta de
+- inteligencia artificial de Antropic
+- Cloud se utilizó en la operación del
+- ejército de los Estados Unidos para
+- capturar al expresidente venezolano
+- Nicolás Maduro, lo que resalta como los
+- modelos de inteligencia artificial están
+- ganando terreno en el Pentágono.
+- El diario también citó a un portavoz de
+- la empresa que señaló que no podía
+- realizar comentarios sobre si cloud o
+- cualquier otro modelo de inteligencia
+- artificial fue utilizado para alguna
+- operación específica clasificada o de
+- otro tipo. Además, agregó que cualquier
+- uso de cloud, ya sea un sector privado o
+- en el gobierno, debe cumplir con
+- nuestras políticas de uso que rigen cómo
+- se puede implementar cloud o cloud, se
+- le diría en francés. La revelación del
+- uso de Clot durante el bombardeo a
+- Caracas incrementó las rispideces que la
+- empresa desarrolladora Antropic mantenía
+- con la administración Trump. A
+- diferencia de otros tecnomagnates
+- partidarios de la desregulación total,
+- al igual que el propio Trump, Darío
+- Amodei, CEO de la empresa Antropic, se
+- ha mostrado proclive a regular el uso de
+- la inteligencia artificial. El
+- enfrentamiento entre la empresa y la
+- administración escaló el viernes pasado
+- cuando Trump declaró a Antropic como un
+- riesgo para las cadenas de suministro.
+- Acto seguido, instruyó al gobierno
+- federal a abandonar el uso de
+- herramientas fabricadas por Antropic. El
+- proceso para abandonar el uso de cloud y
+- desarrollar nuevas herramientas que la
+- reemplacen será progresivo y demandará
+- al menos 6 meses.
+- Horas después de este anuncio se produjo
+- el ataque sobre Irán. El mismo sábado,
+- horas después de que empezaran a caer
+- las bombas sobre Teeran, el Wall Street
+- Journal publicó una nueva nota en la que
+- revela que la inteligencia artificial
+- Cloud también fue usada durante el
+- ataque a Iram. El diario señala que
+- personas familiarizadas con las
+- operaciones confirmaron que el SentCOM,
+- el comando militar de Estados Unidos
+- para Medio Oriente, está utilizando el
+- poder analítico de Clud para el diseño y
+- la ejecución de sus operaciones
+- militares. Según Was Journal, citando a
+- sus fuentes ENOF, el Sent utiliza la
+- inteligencia artificial para hacer,
+- abrocomillas, evaluaciones de
+- inteligencia, identificación de
+- objetivos y simulación de escenarios de
+- batalla. Pero, ¿qué quiere decir esto?
+- ¿Qué es lo que aporta una inteligencia
+- artificial aplicada a operaciones
+- militares? ¿De qué manera se puede usar
+- para hacer análisis en tiempo real
+- mientras ejecuta una operación militar?
+- La información disponible es limitada y
+- en muchos casos hipotética. El
+- secretismo propio de los asuntos
+- militares se suma, en este caso a la
+- dificultad que nos afecta a todos los
+- que no somos especialistas para
+- comprender de qué manera se puede usar
+- la inteligencia artificial en este
+- ámbito. Vamos a construir un ejemplo y
+- describir una forma probable en que
+- pudiera ser utilizada. En el uso
+- particular que le podemos dar cada uno
+- de nosotros a estos modelos de lenguaje,
+- pues trabajamos esencialmente sobre
+- textos. le podemos hacer una pregunta y
+- nos responde recurriendo a los grandes
+- volúmenes de texto con los que fue
+- entrenada. En el uso militar debemos
+- integrar otros elementos, principalmente
+- los sensores que recopilan información
+- en tiempo real. ¿A qué nos referimos
+- exactamente? Bueno, un satélite que toma
+- imágenes constantes sobre un área
+- geográfica, un dron que tiene capacidad
+- para detectar actividades térmicas como
+- el encendido de motores, el radar de un
+- avión que escanea el espacio aéreo o
+- dispositivos radioelectrónicos que
+- detectan un incremento en el uso de las
+- frecuencias.
+- Un segundo paso es el procesamiento de
+- estos datos mediante interfaces que los
+- convierten en compatibles para ser
+- analizados por una inteligencia
+- artificial. En ese eslabón intermedio es
+- donde interviene otra empresa de la que
+- ya hemos hablado, Palanter. ¿Qué es
+- Palantier? Pues adecua este caudal de
+- información a formatos que puedan ser
+- analizados por inteligencias
+- artificiales como Cloud o Chat GPT. ¿Por
+- qué es necesaria esa adaptación? Porque
+- los modelos de lenguaje no escuchan
+- ruidos ni miran fotos. Lo que pueden
+- hacer es detectar patrones estadísticos
+- a partir de analizar grandes cantidades
+- de datos que serían inmanejables para
+- cualquier ser humano. Vamos a sacar otra
+- capa de la cebolla para acercarnos más
+- al centro de la cuestión y traducirlo en
+- un ejemplo fácil de visualizar. Tenemos
+- una base militar. Allí todas las noches
+- arriban en promedio 15 vehículos
+- particulares, pero una noche presenta un
+- movimiento inusual y llegan 60 autos de
+- repente. Esa misma base emite una
+- intensidad lumínica que es captada por
+- los satélites y que ese día se ve
+- incrementada. Al mismo tiempo, ahí
+- dentro se encienden grandes motores que
+- emiten calor y son detectados por los
+- sensores térmicos de los drones enemigos
+- que sobrevuelan el lugar. ¿Qué puede
+- hacer en un en un ejemplo como es una
+- inteligencia artificial? Si fuera solo
+- una base, un analista humano bien podría
+- detectar esos movimientos anómalos. Lo
+- que aporta una inteligencia artificial
+- es la posibilidad de realizar ese
+- trabajo a una escala mayor, analizando
+- miles de puntos claves de un territorio.
+- A partir de cargar datos de una serie
+- histórica prolongada, puede extraer
+- patrones estadísticos e alertar cuando
+- se producen desviaciones de esos
+- patrones.
+- Vamos un paso más adelante con nuestro
+- ejemplo. Una de las agencias de
+- inteligencia, la NSA, que se dedica a
+- interceptar comunicaciones, logra
+- penetrar en los teléfonos de todas las
+- personas que se encuentran dentro de esa
+- base. Esos teléfonos tienen una gran
+- cantidad de información, pero leer y
+- procesar esos datos a un analista humano
+- le demandaría un tiempo tan largo que se
+- volvería pues inútil a la poste. Una
+- inteligencia artificial, en cambio,
+- permite realizar un informe acerca del
+- contenido de los teléfonos en
+- milisegundos y entregárselo a un
+- analista humano. Un informe detallado
+- con el contenido relevante en tiempo
+- real mientras se realizan las
+- operaciones. ¿Ven la diferencia? Esa
+- información puede ser utilizada para
+- tomar decisiones correctas en el segundo
+- preciso.
+- ¿De qué manera se puede haber utilizado
+- la inteligencia artificial en las
+- operaciones en Venezuela, actualmente en
+- Irán? y de qué manera se pueden estar
+- utilizando para obtener información
+- sobre Cuba. Los desplazamientos de una
+- figura como un presidente, Nicolás
+- Maduro en el caso de Venezuela o el
+- Ayatolá Jamené en el caso Erano o Miguel
+- Díaz Canel si hablamos de Cuba, todos
+- esos desplazamientos van acompañados por
+- toda una comitiva, equipo de seguridad y
+- todo lo que ya sabemos de todas las
+- residencias utilizadas por ellos, ¿cómo
+- saber en cuál se encuentra? Si tenemos
+- datos como el consumo eléctrico, la
+- presencia de vehículos o las emisiones
+- térmicas, tenemos un indicio acerca del
+- lugar más probable. Lo mismo vale para
+- detectar instalaciones militares
+- secretas. ¿Qué puede estar pasando en
+- este mismo momento? Mientras Cuba
+- realiza movimientos para preparar su
+- defensa, Estados Unidos monitorea su
+- territorio procesando grandes volúmenes
+- de datos que permitan determinar los
+- lugares que tienen movimientos no
+- habituales.
+- Y aquí se pone interesante de qué manera
+- puede defenderse un país de este tipo de
+- tecnologías. Una forma es generar
+- movimientos que alteren los patrones
+- estadísticos y evitar que la
+- inteligencia artificial advierta la
+- desviación de la medida. En nuestro
+- ejemplo, si es una base militar que está
+- siendo vigilada, incrementa su emisiones
+- lúmicas y termin y térmicas, todas las
+- noches acostumbrará a la inteligencia
+- artificial a este nuevo umbral, pues un
+- poco más elevado. De esa manera no podrá
+- advertir cuando se incrementa o se
+- produzca por motivos genuinos.
+- Las confrontaciones militares en el
+- siglo XX, a partir de la Primera Guerra
+- Mundial y sobre todo de la Segunda,
+- fueron la competencia entre grandes
+- complejos industriales. La superioridad
+- pasaba por la capacidad de producción y
+- el poder de fuego. ¿Quién puede producir
+- más armas? ¿Cuáles son las más letales?
+- ¿Cuáles tienen mayor alcance y mayor
+- precisión? En este siglo XXI, estos
+- factores continúan vigentes, pero ahora
+- se suma la inteligencia artificial
+- destinada a modificar las doctrinas
+- militares. El poder de fuego y la
+- capacidad de fabricación de armas y
+- suministros siguen siendo importantes,
+- pero incrementa exponencialmente su
+- relevancia, la capacidad de obtener
+- información, de procesarla en tiempo
+- real y de que llegue a las personas que
+- tienen que tomar decisiones en el
+- terreno. Un país puede obtener una
+- ventaja decisiva sobre otros y comprende
+- mejor cómo funcionan los algoritmos de
+- su enemigo. Para algunos analistas, el
+- uso de la inteligencia artificial
+- aplicada a la guerra está destinado a
+- revolucionar los asuntos militares de la
+- misma forma que en su momento lo hizo la
+- invención de la pólvora, la aviación o
+- las armas atómicas. Las doctrinas
+- militares deben readaptarse a partir de
+- la introducción de una tecnología que
+- modifica todos los parámetros
+- anteriores. El uso de la inteligencia
+- artificial aplicada a la guerra apenas
+- está empezando. Las lecciones que nos
+- dejan las intervenciones en Venezuela y
+- en Irán es que los países que se
+- encuentran en la mira de Estados Unidos
+- deberán acelerar la implementación de
+- contramedidas destinadas a engañar a la
+- inteligencia artificial para que pierda
+- la precisión predictiva que parece
+- tener. Co?

@@ -1,0 +1,13 @@
+You are an expert in academic writing and rigorous document writing. Your task is to process the list of files provided below to generate a complete academic paper.
+
+(if you have problems with something like pahts or content you may do a shell command to get help, replace `prompt something` for something you acctually need to know, or you can use other shell commands just no deleting or writing extra files, only for consulting, use double quotes: copilot -p `prompt something` --model claude-sonnet-4.5 --allow-all-tools)
+
+**Instructions:**
+1.  Read and analyze the content of all the files listed.
+2.  Identify personal information, document metadata, core content, and references.
+3.  Update the `sage-plots-for-template.tex/Bibliografia.bib` file with the extracted references, ensuring correct BibTeX formatting.
+4.  Update the YAML header and body of `template.Rmd` with the extracted metadata and core content.
+5.  Restructure the core content into a coherent academic paper, writing introductions, conclusions, and transitions as needed.
+6.  Do not compile the document, just make the file edits.
+
+Here are the files to process:

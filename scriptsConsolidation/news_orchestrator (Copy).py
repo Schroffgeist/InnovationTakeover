@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+import os
+import sys
+import argparse
+import subprocess
+import glob
+import re
+import concurrent.futures
+import json
+import shutil
+
+# --- Configuration ---
+PROMPTS_FILE = "NEWS_PROMPTS.md"
+TEMP_DIR = "news_temp"
+OUTPUT_FILE = "guion_final.md"
+RESEARCH_FILE = "notas_investigacion_compiladas.md"
+
+def install_check():
+    """Checks for necessary tools."""
+    missing = []
+    if not shutil.which("yt-dlp"): missing.append("yt-dlp")
+    if not shutil.which("pdftotext"): missing.append("poppler-utils (pdftotext)")
+    if not shutil.which("gemini"): missing.append("gemini-cli")
+    
+    if missing:
+        print(f"[NewsRoom] Error: Missing dependencies: {', '.join(missing)}")
+        sys.exit(1)
+
+def get_prompts(prompt_file_path):
+    """Reads the prompt templates."""
+    prompts = {}
+    try:
+        with open(prompt_file_path, 'r', encoding='utf-8') as f:
+            content = f.read()
+        sections = content.split("---")
+        for section in sections[1:]:
+            if section.strip():
+                try:
+                    name, body = section.split("---", 1)
+                    prompts[name.strip()] = body.strip()
+                except ValueError:
+                    pass
+        return prompts
+    except FileNotFoundError:
+        print(f"[NewsRoom] Error: Prompt file '{prompt_file_path}' not found.")
+        sys.exit(1)
+
+def clean_vtt_content(content):
+    """Cleans VTT content for analysis (removes timestamps/metadata)."""
+    lines = content.splitlines()
+    cleaned = []
+    seen = set()
+    
+    # Regex to filter
+    timestamp_pat = re.compile(r'^\d{2}:\d{2}:\d{2}\.\d{3} --> \d{2}:\d{2}:\d{2}\.\d{3}')
+    meta_pat = re.compile(r'^(WEBVTT|NOTE|Kind:|Language:|\s*\[.*\]|\s*\(.*\)|\s*<v .*?>.*</v>)$')
+
+    for line in lines:
+        line = line.strip()
+        if not line or timestamp_pat.match(line) or meta_pat.match(line):
+            continue
+        line = re.sub(r'<[^>]*>', '', line) # HTML tags
+        line = line.replace('&gt;&gt;', '')
+        
+        if line not in seen:
+            cleaned.append(line)
+            seen.add(line)
+            
+    return "\n".join(cleaned)
+
+def extract_text(file_path):
+    """Universal text extractor."""
+    ext = os.path.splitext(file_path)[1].lower()
+    
+    try:
+        if ext == '.pdf':
+            res = subprocess.run(["pdftotext", "-layout", file_path, "-"], 
+                               capture_output=True, text=True, check=True)
+            return res.stdout
+        elif ext in ['.vtt']:
+            with open(file_path, 'r', encoding='utf-8') as f:
+                return clean_vtt_content(f.read())
+        else:
+            # Assume plain text for everything else (md, txt, py, tex, rmd)
+            with open(file_path, 'r', encoding='utf-8', errors='replace') as f:
+                return f.read()
+    except Exception as e:
+        print(f"[NewsRoom] Error reading {file_path}: {e}")
+        return None
+
+def download_video_subs(url, output_dir):
+    """Downloads subtitles for a video."""
+    print(f"[NewsRoom] Downloading subs for: {url}")
+    cmd = [
+        "yt-dlp",
+        "--skip-download",
+        "--write-auto-sub",
+        "--sub-lang", "es,en",
+        "--output", f"{output_dir}/%(title)s.%(ext)s",
+        url
+    ]
+    try:
+        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
+        # Find the file that was just created
+        files = glob.glob(os.path.join(output_dir, "*.vtt"))
+        # Return the most recent one
+        if files:
+            return max(files, key=os.path.getctime)
+    except subprocess.CalledProcessError:
+        print(f"[NewsRoom] Failed to download subs for {url}")
+    return None
+
+def analyze_source(file_path, prompt_template, model):
+    """Sends source text to LLM for research notes."""
+    text = extract_text(file_path)
+    if not text: return None
+    
+    # Truncate if too huge (safety net)
+    if len(text) > 200000: text = text[:200000] + "\n...[TRUNCATED]"
+
+    full_prompt = (
+        f"{prompt_template}\n\n"
+        f"--- DOCUMENT CONTENT ({os.path.basename(file_path)}) ---
+"
+        f"{text}\n"
+        f"--- END DOCUMENT ---
+"
+    )
+    
+    print(f"[NewsRoom] Analyzing: {os.path.basename(file_path)}...")
+    cmd = ["gemini", "--approval-mode", "yolo", full_prompt]
+    if model: cmd.extend(["--model", model])
+    
+    try:
+        res = subprocess.run(cmd, capture_output=True, text=True, check=True)
+        return res.stdout
+    except Exception as e:
+        print(f"[NewsRoom] Analysis failed for {file_path}: {e}")
+        return None
+
+def main():
+    parser = argparse.ArgumentParser(description="News Production Orchestrator")
+    parser.add_argument('--inputs', nargs='+', help="Files to analyze (PDF, TXT, etc)")
+    parser.add_argument('--urls', nargs='+', help="YouTube URLs to process")
+    parser.add_argument('--url-file', help="File containing list of YouTube URLs")
+    parser.add_argument('--model', default="default", help="LLM Model to use")
+    parser.add_argument('--clean', action='store_true', help="Clean temp files after run")
+    args = parser.parse_args()
+
+    install_check()
+    prompts = get_prompts(PROMPTS_FILE)
+    
+    os.makedirs(TEMP_DIR, exist_ok=True)
+    source_files = []
+
+    # 1. Gather Sources
+    if args.inputs:
+        source_files.extend(args.inputs)
+        
+    if args.url_file:
+        with open(args.url_file, 'r') as f:
+            for line in f:
+                if line.strip(): args.urls = (args.urls or []) + [line.strip()]
+
+    if args.urls:
+        with concurrent.futures.ThreadPoolExecutor() as executor:
+            futures = [executor.submit(download_video_subs, url, TEMP_DIR) for url in args.urls]
+            for f in concurrent.futures.as_completed(futures):
+                if f.result(): source_files.append(f.result())
+
+    if not source_files:
+        print("[NewsRoom] No sources found. Provide --inputs, --urls, or --url-file.")
+        sys.exit(1)
+
+    print(f"[NewsRoom] Processing {len(source_files)} sources...")
+
+    # 2. Analyze Sources (The "Reporter" Phase)
+    research_notes = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
+        # Map source file to the future
+        future_map = {
+            executor.submit(analyze_source, src, prompts['Researcher'], args.model): src 
+            for src in source_files
+        }
+        
+        for future in concurrent.futures.as_completed(future_map):
+            note = future.result()
+            if note:
+                research_notes.append(note)
+    
+    # Save Research Notes
+    full_research = "\n\n".join(research_notes)
+    with open(RESEARCH_FILE, 'w', encoding='utf-8') as f:
+        f.write("# Notas de Investigación Consolidadas\n\n")
+        f.write(full_research)
+    print(f"[NewsRoom] Research phase complete. Notes saved to {RESEARCH_FILE}.")
+
+    # 3. Write Script (The "Anchor" Phase)
+    print("[NewsRoom] Writing final script...")
+    
+    anchor_prompt = (
+        f"{prompts['Anchor']}\n\n"
+        f"--- NOTAS DE INVESTIGACIÓN ---
+"
+        f"{full_research}\n"
+        f"--- FIN DE NOTAS ---
+"
+    )
+
+    cmd = ["gemini", "--approval-mode", "yolo", anchor_prompt]
+    if args.model: cmd.extend(["--model", args.model])
+    
+    try:
+        res = subprocess.run(cmd, capture_output=True, text=True, check=True)
+        with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
+            f.write(res.stdout)
+        print(f"[NewsRoom] SUCCESS! Script saved to: {OUTPUT_FILE}")
+    except Exception as e:
+        print(f"[NewsRoom] Script generation failed: {e}")
+
+    # Cleanup
+    if args.clean:
+        shutil.rmtree(TEMP_DIR)
+
+if __name__ == "__main__":
+    main()
